@@ -91,10 +91,11 @@ It has two mandatory parameters -ManagedDeviceId and -ManagedDeviceOwnerType.
 
 
 ### 5. ManagedDevices_Get.ps1
-This script returns all managed devices added to the Intune Service that you have authenticated with. It also contains commented examples to only return specific operating systems, by UPN, and by DeviceId.
+This read-only sample lists managed devices visible to the signed-in administrator. For delegated access, the least-privileged Graph permission for [listing managed devices](https://learn.microsoft.com/graph/api/intune-devices-manageddevice-list) is `DeviceManagementManagedDevices.Read.All`.
+Use [`-All`](https://learn.microsoft.com/powershell/module/microsoft.graph.devicemanagement/get-mgdevicemanagementmanageddevice#-all) with `-Filter` to retrieve every page of matching devices, rather than only the first page.
 ```PowerShell
-# Get-MgDeviceManagementManagedDevice -Filter "OperatingSystem eq 'iOS'"
-# Get-MgDeviceManagementManagedDevice -Filter "userPrincipalName eq '$UPN'"
+# Get-MgDeviceManagementManagedDevice -All -Filter "OperatingSystem eq 'iOS'"
+# Get-MgDeviceManagementManagedDevice -All -Filter "userPrincipalName eq '$UPN'"
 # Get-MgDeviceManagementManagedDeviceUser -DeviceId $DeviceId
 ```
 
